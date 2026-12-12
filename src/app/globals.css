@@ -81,6 +81,208 @@
   }
 }
 
+/* ---- Christmas greeting night scene (seasonal, NativityNight.tsx) ----
+   Colours are mixed from the ink/amber tokens, not new hues: the sky
+   darkens ink toward the top, the silhouettes are ink pushed near black. */
+.xmas-sky {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--color-ink) 70%, black) 0%,
+    var(--color-ink) 45%,
+    var(--color-ink-soft) 78%,
+    color-mix(in oklab, var(--color-ink-soft) 72%, var(--color-amber-soft)) 100%
+  );
+}
+/* Starlight pooling on the land around the stable. */
+.xmas-horizon-glow {
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in oklab, var(--color-amber-soft) 30%, transparent) 0%,
+    transparent 70%
+  );
+}
+.xmas-far {
+  color: color-mix(in oklab, var(--color-ink) 82%, black);
+}
+.xmas-near {
+  color: color-mix(in oklab, var(--color-ink) 30%, black);
+}
+.xmas-halo {
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--color-amber-soft) 55%, transparent) 0%,
+    color-mix(in oklab, var(--color-amber-soft) 18%, transparent) 35%,
+    transparent 68%
+  );
+}
+/* Hidden unless animating, so reduced motion never shows a frozen streak. */
+.xmas-shoot {
+  opacity: 0;
+}
+.xmas-beam-shape {
+  clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--color-amber-soft) 45%, transparent),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .xmas-twinkle {
+    animation: xmas-twinkle 4s ease-in-out infinite;
+  }
+  .xmas-shoot {
+    animation: xmas-shoot 15s ease-in 3s infinite;
+  }
+  .xmas-glow {
+    animation: xmas-glow 3.5s ease-in-out infinite alternate;
+  }
+  .xmas-rays {
+    animation: xmas-spin 80s linear infinite;
+  }
+  .xmas-beam {
+    animation: xmas-beam 4.5s ease-in-out infinite alternate;
+  }
+  .xmas-lamp {
+    animation: xmas-flicker 3.2s ease-in-out infinite;
+  }
+  .xmas-graze {
+    animation: xmas-graze 6s ease-in-out infinite;
+  }
+}
+
+/* Pop-up-book entrance: as the scene scrolls into view the land, the
+   stable and the star rise into place, the flock and shepherds a beat
+   later. Only where scroll-driven animations exist; elsewhere the scene
+   simply sits there. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .xmas-rise,
+    .xmas-rise-late,
+    .xmas-star-in {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+    }
+    /* Each piece is fully in place by the time it is fully on screen. */
+    .xmas-rise {
+      animation-name: xmas-rise;
+      animation-range: entry 0% entry 100%;
+    }
+    .xmas-rise-late {
+      animation-name: xmas-rise;
+      animation-range: entry 25% entry 100%;
+    }
+    .xmas-star-in {
+      animation-name: xmas-star-in;
+      animation-range: entry 0% cover 25%;
+    }
+  }
+}
+
+@keyframes xmas-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes xmas-shoot {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  1% {
+    opacity: 1;
+  }
+  7% {
+    opacity: 0;
+    transform: translateX(560px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(560px);
+  }
+}
+@keyframes xmas-glow {
+  from {
+    opacity: 0.6;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+@keyframes xmas-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes xmas-beam {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes xmas-flicker {
+  0%,
+  100% {
+    opacity: 0.88;
+  }
+  20% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.8;
+  }
+  60% {
+    opacity: 0.97;
+  }
+  80% {
+    opacity: 0.84;
+  }
+}
+@keyframes xmas-graze {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0deg);
+  }
+  60%,
+  88% {
+    transform: rotate(-30deg);
+  }
+}
+@keyframes xmas-rise {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes xmas-star-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-40deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }

@@ -193,18 +193,9 @@ export const christmasGreeting = {
     uk: "Братерська рада та пастори церкви",
     en: "The Brethren Council and the pastors of the church",
   },
-  // CC0 stock picked at the client's request (2026-12-12, instead of the
-  // caroling photo): "Christmas Star" by Aaron Burden, Unsplash via
-  // Wikimedia Commons, cropped to 4:5. Tracked in PHOTOS-NEEDED.md.
-  photo: {
-    src: "/photos/christmas-star.jpg",
-    width: 1280,
-    height: 1600,
-    alt: {
-      uk: "Золота восьмикутна різдвяна зірка на тлі вогників ялинки",
-      en: "A golden eight-pointed Christmas star against glowing tree lights",
-    },
-  },
+  // No photo: the section's background is an animated night scene drawn
+  // in code (shepherds, the stable, the star), at the client's request
+  // 2026-12-12 — see NativityNight.tsx.
 };
 
 // Today's date in Lancaster (YYYY-MM-DD), so the window flips at local

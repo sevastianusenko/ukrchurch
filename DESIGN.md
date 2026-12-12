@@ -119,8 +119,18 @@ element; motion budget is spent elsewhere).
     directions, so photos move diagonally both ways. It sits under an
     `ink` veil dark enough for `wheat` text (heavier toward the text:
     bottom on phones, left from `md`). This is the one place continuous
-    motion is allowed; it stops completely under `prefers-reduced-motion`
-    (the wall stays, static).
+    motion is allowed year-round; it stops completely under
+    `prefers-reduced-motion` (the wall stays, static).
+  - Seasonal exception (client request 2026-12-12): the home-page
+    Christmas greeting sits over an animated night scene drawn in code
+    (`NativityNight.tsx`, `xmas-` classes in `globals.css`): twinkling
+    stars, a rare shooting star, the Star of Bethlehem's pulsing glow and
+    slowly turning rays over the stable, flickering lamplight, two grazing
+    sheep, and a scroll-driven "pop-up book" rise of the land and figures
+    (only where `animation-timeline: view()` is supported). Colours are
+    mixes of `ink`/`ink-soft`/`amber-soft`, no new hues. All of it stops
+    under `prefers-reduced-motion`, and the section only renders inside
+    `christmasGreeting`'s date window.
   - Section reveals: a small opacity/translate-y on scroll-into-view,
   applied once, subtle (8px, 400ms) — not a showcase.
 - Ministry cards: gentle scale on hover (1.0→1.02) + image zoom, desktop

@@ -71,7 +71,6 @@ of people, all ages, in the fellowship hall). No longer needs replacing.
 | `/public/photos/youth.jpg` | Ministries — Youth Group | A group of students collaborating around a table with markers and paper, faces mostly out of frame (`people-girls_N444PJYUP9`) | Real photo of the church's youth group meeting |
 | `/public/photos/prayer.jpg` | Ministries — Prayer & Home Groups | A lit candle on a wood table by a window (`candle-table_CGNTB37FCT`) | Real photo of a home group or prayer gathering |
 | `/public/photos/bible-study.jpg` | Ministries — Bible Study | Black-and-white photo of an open book on a table with coffee, hand turning a page (`book-wood_HYRNRUZTNY`) | Real photo of a Bible study session — open Bibles, people around a table |
-| `/public/photos/christmas-star.jpg` | Home — Christmas greeting (seasonal, shown through 2027-01-14) | A golden eight-pointed Christmas-tree star against red and gold bokeh lights. "Christmas Star" by Aaron Burden, [Unsplash](https://unsplash.com/photos/A0AZf4h5ZZI) via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Christmas_Star_(Unsplash).jpg), **CC0**, cropped to 4:5 (1280×1600). The client asked for an image from the internet instead of the church's own caroling photo (2026-12-12) | Optional: a real photo from the church's own Christmas (the star the carolers carry, the decorated hall) — the client preferred stock here for now |
 
 **Kids Camp & VBS ministry card is now a real photo** — swapped 2026-09-13 to
 `/public/photos/news/kids-camp-2025/hero.jpg`, one of this church's own 2025

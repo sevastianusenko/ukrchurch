@@ -15,8 +15,10 @@ import {
   prayForUkraine,
   pastors,
   pastorsEn,
+  isChristmasGreetingShown,
   type Locale,
 } from "../../../content/church";
+import ChristmasGreeting from "../../components/ChristmasGreeting";
 import RushnykDivider from "../../components/RushnykDivider";
 import ScriptureQuote from "../../components/ScriptureQuote";
 import ServiceTimesCard from "../../components/ServiceTimesCard";
@@ -37,6 +39,10 @@ const mosaicPhotos = [
   { src: "/photos/news/christmas-caroling-2025/hero.jpg", alt: { uk: "Різдвяна коляда", en: "Christmas caroling" } },
   { src: "/photos/harvest-offering-2026.jpg", alt: { uk: "Приношення плодів врожаю на Святі Жнив", en: "Bringing the harvest offering at the Harvest Festival" } },
 ] as const;
+
+// Re-render hourly so dated content (the Christmas greeting's window, the
+// upcoming-event bar) switches on and off without a redeploy.
+export const revalidate = 3600;
 
 export default async function HomePage({
   params,
@@ -112,6 +118,14 @@ export default async function HomePage({
             </span>
           </Link>
         </section>
+      )}
+
+      {/* Seasonal: shown only inside christmasGreeting's date window. */}
+      {isChristmasGreetingShown() && (
+        <>
+          <RushnykDivider tone="ink" />
+          <ChristmasGreeting locale={locale} />
+        </>
       )}
 
       <RushnykDivider tone="wheat" />

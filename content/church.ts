@@ -128,6 +128,98 @@ export const calendarSubscribe = {
   apple: { uk: "Додати в iPhone / Outlook", en: "Add to iPhone / Outlook" },
 } satisfies Record<string, Bi>;
 
+// Christmas greeting on the home page, supplied by the client 2026-12-12
+// (their own card, signed by the Brethren Council and the pastors). The
+// Ukrainian is their wording exactly; the English is a faithful, unrhymed
+// translation. It shows only between showFrom and showUntil (inclusive,
+// Lancaster dates); the home page re-renders hourly, so it appears and
+// disappears on its own. For next year, update the dates (and the text if
+// the church sends a new one).
+export const christmasGreeting = {
+  showFrom: "2026-12-01",
+  showUntil: "2027-01-14",
+  eyebrow: { uk: "РІЗДВО ХРИСТОВЕ", en: "CHRISTMAS" },
+  greeting: { uk: "Христос народився!", en: "Christ is born!" },
+  response: { uk: "Славімо Христа!", en: "Let us glorify Him!" },
+  stanzas: [
+    {
+      uk: [
+        "Сердечно Вас з Різдвом вітаєм!",
+        "Хай щастям повниться душа,",
+        "Хай Бог завжди допомагає,",
+        "Дарує справжні чудеса!",
+      ],
+      en: [
+        "A heartfelt Merry Christmas to you!",
+        "May your soul be filled with happiness,",
+        "may God always be your help",
+        "and grant you true miracles!",
+      ],
+    },
+    {
+      uk: [
+        "Любові, віри та надії,",
+        "Смирення, миру і тепла.",
+        "Хай збудуться всі ваші мрії,",
+        "Здорова буде вся сім’я!",
+      ],
+      en: [
+        "We wish you love, faith and hope,",
+        "humility, peace and warmth.",
+        "May all your dreams come true,",
+        "and your whole family stay healthy!",
+      ],
+    },
+    {
+      uk: [
+        "Хай на столі буде багато,",
+        "І пісня завжди хай звучить.",
+        "Нехай в серцях панує свято,",
+        "Бо Божий Син прийшов у світ!",
+      ],
+      en: [
+        "May your table be plentiful,",
+        "and may a song always ring out.",
+        "May the celebration reign in your hearts,",
+        "for the Son of God has come into the world!",
+      ],
+    },
+  ] as { uk: string[]; en: string[] }[],
+  wishes: {
+    uk: "З найкращими побажаннями щастя, миру, радості, здоров’я та рясних Божих благословень!",
+    en: "With our very best wishes for happiness, peace, joy, health and God’s abundant blessings!",
+  },
+  signature: {
+    uk: "Братерська рада та пастори церкви",
+    en: "The Brethren Council and the pastors of the church",
+  },
+  // A real photo of this congregation (the January 2026 caroling post),
+  // not stock — nothing to add to PHOTOS-NEEDED.md.
+  photo: {
+    src: "/photos/news/christmas-caroling-2025/hero.jpg",
+    width: 1024,
+    height: 768,
+    alt: {
+      uk: "Колядники нашої церкви, дорослі й діти, біля будинку взимку",
+      en: "Carolers from our church, adults and children, outside a home in winter",
+    },
+    postSlug: "christmas-caroling-2025",
+    link: { uk: "Як ми колядували минулого року", en: "How we went caroling last year" },
+  },
+};
+
+// Today's date in Lancaster (YYYY-MM-DD), so the window flips at local
+// midnight rather than UTC.
+export function isChristmasGreetingShown(now: Date = new Date()): boolean {
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+  return today >= christmasGreeting.showFrom && today <= christmasGreeting.showUntil;
+}
+
 export type UpcomingEvent = {
   date: string; // ISO date
   time: string;

@@ -193,18 +193,17 @@ export const christmasGreeting = {
     uk: "Братерська рада та пастори церкви",
     en: "The Brethren Council and the pastors of the church",
   },
-  // A real photo of this congregation (the January 2026 caroling post),
-  // not stock — nothing to add to PHOTOS-NEEDED.md.
+  // CC0 stock picked at the client's request (2026-12-12, instead of the
+  // caroling photo): "Christmas Star" by Aaron Burden, Unsplash via
+  // Wikimedia Commons, cropped to 4:5. Tracked in PHOTOS-NEEDED.md.
   photo: {
-    src: "/photos/news/christmas-caroling-2025/hero.jpg",
-    width: 1024,
-    height: 768,
+    src: "/photos/christmas-star.jpg",
+    width: 1280,
+    height: 1600,
     alt: {
-      uk: "Колядники нашої церкви, дорослі й діти, біля будинку взимку",
-      en: "Carolers from our church, adults and children, outside a home in winter",
+      uk: "Золота восьмикутна різдвяна зірка на тлі вогників ялинки",
+      en: "A golden eight-pointed Christmas star against glowing tree lights",
     },
-    postSlug: "christmas-caroling-2025",
-    link: { uk: "Як ми колядували минулого року", en: "How we went caroling last year" },
   },
 };
 

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { christmasGreeting as g, type Locale } from "../../content/church";
 
 // The eight-pointed star: the Bethlehem star carolers carry, and one of the
@@ -40,26 +39,16 @@ export default function ChristmasGreeting({ locale }: { locale: Locale }) {
             <span className="block text-amber-soft">{g.response[locale]}</span>
           </h2>
 
-          <figure className="mt-10">
-            <div className="overflow-hidden rounded-2xl ring-1 ring-wheat/10">
-              <Image
-                src={g.photo.src}
-                alt={g.photo.alt[locale]}
-                width={g.photo.width}
-                height={g.photo.height}
-                sizes="(min-width: 1024px) 544px, 100vw"
-                className="h-auto w-full"
-              />
-            </div>
-            <figcaption className="mt-3">
-              <Link
-                href={`/${locale}/news/${g.photo.postSlug}`}
-                className="text-sm font-semibold text-amber-soft underline decoration-2 underline-offset-4 hover:text-amber"
-              >
-                {g.photo.link[locale]} →
-              </Link>
-            </figcaption>
-          </figure>
+          <div className="mt-10 max-w-sm overflow-hidden rounded-2xl ring-1 ring-wheat/10">
+            <Image
+              src={g.photo.src}
+              alt={g.photo.alt[locale]}
+              width={g.photo.width}
+              height={g.photo.height}
+              sizes="(min-width: 640px) 384px, 100vw"
+              className="h-auto w-full"
+            />
+          </div>
         </div>
 
         <div className="reveal lg:pt-2">
